@@ -58,7 +58,7 @@
 	"readinglists-add-bookmark": "Salva",
 	"readinglists-remove-bookmark": "Annulla salvataggio",
 	"readinglists-unsave-from-custom-list-title": "Rimuovi da tutti gli elenchi di lettura?",
-	"readinglists-unsave-from-custom-list-body": "Questa pagina è presente in uno o più dei tuoi elenchi di lettura nell'applicazione di Wikipedia.",
+	"readinglists-unsave-from-custom-list-body": "Questa pagina è presente in uno o più dei tuoi elenchi di lettura su $1.",
 	"readinglists-unsave-from-custom-list-confirm": "Rimuovi",
 	"readinglists-unsave-from-custom-list-cancel": "Annulla",
 	"readinglists-onboarding-close-button": "Chiudi",

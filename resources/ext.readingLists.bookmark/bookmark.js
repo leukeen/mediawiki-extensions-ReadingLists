@@ -23,7 +23,7 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 	// Assumes last <span> element is the label.
 	// Even if there is no label defined, the <span> must exist.
 	const label = bookmark.lastElementChild;
-	const icon = bookmark.querySelector( isMinerva ? '.minerva-icon' : '.vector-icon' );
+	const icon = bookmark.querySelector( isMinerva ? '.minerva-icon' : '.vector-icon, .citizen-ui-icon' );
 
 	let iconSolid = isMinerva ? [ 'minerva-icon--bookmark' ] : [];
 	let iconOutline = isMinerva ? [ 'minerva-icon--bookmarkOutline' ] : [];

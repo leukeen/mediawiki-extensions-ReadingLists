@@ -67,7 +67,7 @@
 	"readinglists-add-bookmark": "সংরক্ষণ করুন",
 	"readinglists-remove-bookmark": "সংরক্ষণ সরান",
 	"readinglists-unsave-from-custom-list-title": "সমস্ত পঠন তালিকা থেকে সরাবেন?",
-	"readinglists-unsave-from-custom-list-body": "এই পাতাটি উইকিপিডিয়ার অ্যাপে আপনার এক বা একাধিক পঠন তালিকায় রয়েছে।",
+	"readinglists-unsave-from-custom-list-body": "এই পাতাটি $1-এ আপনার এক বা একাধিক পঠন তালিকায় রয়েছে।",
 	"readinglists-unsave-from-custom-list-confirm": "সরান",
 	"readinglists-unsave-from-custom-list-cancel": "বাতিল",
 	"readinglists-onboarding-close-button": "বন্ধ করুন",

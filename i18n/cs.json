@@ -92,7 +92,7 @@
 	"readinglists-add-bookmark": "Uložit",
 	"readinglists-remove-bookmark": "Odebrat",
 	"readinglists-unsave-from-custom-list-title": "Odebrat ze všech seznamů uložených stránek?",
-	"readinglists-unsave-from-custom-list-body": "Tato stránka je v jednom nebo více vašich seznamech ke čtení v aplikaci Wikipedie.",
+	"readinglists-unsave-from-custom-list-body": "Tato stránka je v jednom nebo více vašich seznamech ke čtení na $1.",
 	"readinglists-unsave-from-custom-list-confirm": "Odebrat",
 	"readinglists-unsave-from-custom-list-cancel": "Storno",
 	"readinglists-onboarding-close-button": "Zavřít",

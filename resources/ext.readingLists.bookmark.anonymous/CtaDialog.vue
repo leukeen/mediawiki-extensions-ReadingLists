@@ -63,7 +63,11 @@ module.exports = exports = {
 		const isOpen = ref( true );
 
 		const title = computed( () => mw.msg( 'readinglists-cta-dialog-title' ) );
-		const subtitle = computed( () => mw.msg( 'readinglists-cta-dialog-subtitle' ) );
+		// 站点名走 $1，取 $wgSitename，避免文案里写死具体站点
+		const subtitle = computed( () => mw.msg(
+			'readinglists-cta-dialog-subtitle',
+			mw.config.get( 'wgSiteName' )
+		) );
 		const callToAction = computed( () => mw.msg( 'readinglists-cta-dialog-call-to-action' ) );
 
 		const illustrationPath = computed( () => mw.config.get( 'wgExtensionAssetsPath' ) +

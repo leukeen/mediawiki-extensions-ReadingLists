@@ -59,7 +59,7 @@ class HookHandler implements
 		$user = $sktemplate->getUser();
 		$readingListsEnabledForUser = $this->isReadingListsEnabledForUser( $user );
 		$inAccountCreationCta = !$user->isRegistered() &&
-			$sktemplate->getSkinName() === 'minerva' &&
+			in_array( $sktemplate->getSkinName(), [ 'minerva', 'citizen', 'vector-2022' ], true ) &&
 			$this->config->get( 'ReadingListsMinervaCTA' );
 
 		// Show bookmark to logged-in opted into ReadingList
@@ -200,7 +200,7 @@ class HookHandler implements
 	 * @return bool
 	 */
 	public static function isSkinSupported( $skinName ) {
-		return $skinName === 'vector-2022' || $skinName === 'minerva';
+		return $skinName === 'vector-2022' || $skinName === 'minerva' || $skinName === 'citizen';
 	}
 
 	/**

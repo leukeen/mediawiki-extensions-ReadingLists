@@ -442,8 +442,8 @@
 		"ext.readingLists.bookmark.icons": {
 			"class": "MediaWiki\\ResourceLoader\\OOUIIconPackModule",
 			"defaultColor": "#000",
-			"selectorWithVariant": ".vector-icon.mw-ui-icon-wikimedia-{name}-{variant}, .minerva-icon--{name}-{variant}",
-			"selectorWithoutVariant": ".vector-icon.mw-ui-icon-wikimedia-{name}, .minerva-icon--{name}",
+			"selectorWithVariant": ".vector-icon.mw-ui-icon-wikimedia-{name}-{variant}, .minerva-icon--{name}-{variant}, .citizen-ui-icon.mw-ui-icon-wikimedia-{name}-{variant}::before",
+			"selectorWithoutVariant": ".vector-icon.mw-ui-icon-wikimedia-{name}, .minerva-icon--{name}, .citizen-ui-icon.mw-ui-icon-wikimedia-{name}::before",
 			"useMaskImage": true,
 			"useDataURI": false,
 			"icons": [

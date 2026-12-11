@@ -46,7 +46,11 @@ module.exports = exports = {
 	setup( props ) {
 		const isOpen = ref( true );
 		const title = computed( () => mw.msg( 'readinglists-unsave-from-custom-list-title' ) );
-		const body = computed( () => mw.msg( 'readinglists-unsave-from-custom-list-body' ) );
+		// 站点名走 $1，取 $wgSitename
+		const body = computed( () => mw.msg(
+			'readinglists-unsave-from-custom-list-body',
+			mw.config.get( 'wgSiteName' )
+		) );
 		const placement = computed( () => props.isMinerva ? 'bottom-start' : 'bottom-end' );
 		const primaryAction = computed( () => ( {
 			label: mw.msg( 'readinglists-unsave-from-custom-list-confirm' ),

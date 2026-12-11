@@ -11,3 +11,18 @@
 		margin-top: 2.6rem;
 	}
 }
+
+// Citizen / Vector 2022：蓝点宿主是 <li id="ca-bookmark">，与 mediawiki.org 的写法一致。
+// 宿主自己放开裁剪，蓝点摆到按钮下方居中。
+.skin-vector #ca-bookmark.mw-pulsating-dot,
+.skin-citizen #ca-bookmark.mw-pulsating-dot {
+	position: relative;
+	overflow: visible;
+	z-index: 1;
+
+	&::before,
+	&::after {
+		margin-left: 50%;
+		margin-top: 32px;
+	}
+}
