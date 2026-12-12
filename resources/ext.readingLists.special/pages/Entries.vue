@@ -8,7 +8,8 @@
 
 		<navigation-bar
 			v-if="showNavBar"
-			:is-custom-list="isCustomList">
+			:is-custom-list="isCustomList"
+			:is-collections="isCollections">
 		</navigation-bar>
 
 		<template v-if="showInPageTitle">

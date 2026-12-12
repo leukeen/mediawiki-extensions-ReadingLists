@@ -7,6 +7,29 @@
 		>
 		</create-collection-dialog>
 
+		<cdx-dialog
+			v-model:open="showRenameDialog"
+			:title="renameCollectionLabel"
+			:primary-action="renamePrimaryAction"
+			:default-action="cancelAction"
+			@primary="submitRename"
+			@default="showRenameDialog = false">
+			<cdx-text-input
+				v-model="renameValue"
+				class="readinglists-rename-input"
+				:aria-label="renameCollectionLabel">
+			</cdx-text-input>
+		</cdx-dialog>
+
+		<cdx-dialog
+			v-model:open="showDeleteDialog"
+			:title="deleteCollectionLabel"
+			:primary-action="deletePrimaryAction"
+			:default-action="cancelAction"
+			@primary="submitDelete"
+			@default="showDeleteDialog = false">
+		</cdx-dialog>
+
 		<ul class="readinglists-nav-bar-links">
 			<li>
 				<router-link
@@ -55,9 +78,21 @@
 		</ul>
 
 		<div
-			v-if="isCustomList"
+			v-if="isCustomList || isCollections"
 			class="readinglists-nav-bar-settings">
+			<!-- Vector 2022 has the create action in its collections menu;
+				other skins get an equivalent icon-only entry here. -->
 			<cdx-button
+				v-if="isCollections && !showDropdown"
+				class="readinglists-nav-bar-create-button"
+				weight="quiet"
+				:aria-label="createCollectionLabel"
+				:title="createCollectionLabel"
+				@click="createCollection">
+				<cdx-icon :icon="cdxIconAdd" size="medium"></cdx-icon>
+			</cdx-button>
+			<cdx-button
+				v-if="isCustomList"
 				ref="settingsButton"
 				class="readinglists-nav-bar-settings-button"
 				weight="quiet"
@@ -80,12 +115,13 @@
 				<div
 					id="readinglists-collection-settings-actions"
 					class="readinglists-collection-settings-actions">
-					<cdx-button weight="quiet">
+					<cdx-button weight="quiet" @click="renameCollection">
 						{{ renameCollectionLabel }}
 					</cdx-button>
 					<cdx-button
 						weight="quiet"
-						action="destructive">
+						action="destructive"
+						@click="deleteCollection">
 						{{ deleteCollectionLabel }}
 					</cdx-button>
 				</div>
@@ -95,10 +131,12 @@
 </template>
 
 <script>
-const { ref, watch, onUpdated, onMounted } = require( 'vue' );
-const { RouterLink, useRouter } = require( 'vue-router' );
+const { ref, computed, watch, onUpdated, onMounted } = require( 'vue' );
+const { RouterLink, useRouter, useRoute } = require( 'vue-router' );
 const { CreateCollectionDialog, getCollectionUrl } = require( 'ext.readingLists.common' );
-const { CdxButton, CdxIcon, CdxMenuButton, CdxPopover } = require( '../../../codex.js' );
+const {
+	CdxButton, CdxDialog, CdxIcon, CdxMenuButton, CdxPopover, CdxTextInput
+} = require( '../../../codex.js' );
 const { cdxIconAdd, cdxIconExpand, cdxIconSettings } = require( '../../../icons.json' );
 
 const api = require( 'ext.readingLists.api' );
@@ -138,14 +176,17 @@ const makeListEntries = ( lists ) => (
 const collectionSettingsLabel = mw.msg( 'readinglists-customlists-collection-settings' );
 const renameCollectionLabel = mw.msg( 'readinglists-customlists-rename-collection' );
 const deleteCollectionLabel = mw.msg( 'readinglists-customlists-delete-collection' );
+const createCollectionLabel = mw.msg( 'readinglists-customlists-create-collection' );
 
 // @vue/component
 module.exports = exports = {
 	components: {
 		CdxButton,
+		CdxDialog,
 		CdxIcon,
 		CdxMenuButton,
 		CdxPopover,
+		CdxTextInput,
 		CreateCollectionDialog,
 		RouterLink
 	},
@@ -153,10 +194,15 @@ module.exports = exports = {
 		isCustomList: {
 			type: Boolean,
 			required: true
+		},
+		isCollections: {
+			type: Boolean,
+			default: false
 		}
 	},
 	setup: ( props ) => {
 		const router = useRouter();
+		const route = useRoute();
 		const showDropdown = ref( mw.config.get( 'skin' ) === 'vector-2022' );
 
 		// Router target (relative to the special page base) for the all-items
@@ -184,7 +230,7 @@ module.exports = exports = {
 		};
 
 		watch( () => props.isCustomList, ( customList ) => {
-			if ( !customList ) {
+			if ( ! customList ) {
 				showCollectionSettings.value = false;
 			}
 		} );
@@ -225,6 +271,66 @@ module.exports = exports = {
 			collectionsNext.value = null;
 		};
 
+		// Dialog actions reuse the core save/cancel/delete messages (declared in
+		// the module's "messages" list) so no new localisation keys are needed.
+		const cancelAction = computed( () => ( { label: mw.msg( 'cancel' ) } ) );
+		const renamePrimaryAction = computed( () => ( {
+			label: mw.msg( 'upload-dialog-button-save' ),
+			actionType: 'progressive'
+		} ) );
+		const deletePrimaryAction = computed( () => ( {
+			label: mw.msg( 'delete' ),
+			actionType: 'destructive'
+		} ) );
+
+		const showRenameDialog = ref( false );
+		const renameValue = ref( '' );
+		const showDeleteDialog = ref( false );
+
+		const renameCollection = () => {
+			showCollectionSettings.value = false;
+			renameValue.value = route.params.title || '';
+			showRenameDialog.value = true;
+		};
+
+		const submitRename = async () => {
+			const name = renameValue.value.trim();
+			if ( ! name ) {
+				return;
+			}
+
+			try {
+				const lists = await api.getListsAll();
+				const list = lists.find( ( l ) => String( l.id ) === String( route.params.listId ) );
+				if ( ! list ) {
+					return;
+				}
+
+				if ( name !== list.name ) {
+					await api.updateList( list.id, name, list.description );
+					router.replace( getCollectionUrl( list.id, name, true ) );
+				}
+				showRenameDialog.value = false;
+			} catch ( err ) {
+				mw.notify( String( err ), { type: 'error' } );
+			}
+		};
+
+		const deleteCollection = () => {
+			showCollectionSettings.value = false;
+			showDeleteDialog.value = true;
+		};
+
+		const submitDelete = async () => {
+			try {
+				await api.deleteList( route.params.listId );
+				showDeleteDialog.value = false;
+				router.push( getCollectionUrl( undefined, undefined, true ) );
+			} catch ( err ) {
+				mw.notify( String( err ), { type: 'error' } );
+			}
+		};
+
 		// Populate on startup if desktop detected
 		onUpdated( () => {
 			if ( showDropdown.value ) {
@@ -237,12 +343,15 @@ module.exports = exports = {
 				maybeGetCollections();
 			}
 		} );
+
 		return {
 			showDropdown,
 			routeToNewCollection,
 			onUpdateOpen,
 			showCreateCollection,
 			createCollection,
+			createCollectionLabel,
+			cdxIconAdd,
 			cdxIconExpand,
 			allItemsTo,
 			allItemsText,
@@ -259,7 +368,17 @@ module.exports = exports = {
 			showCollectionSettings,
 			settingsButton,
 			toggleCollectionSettings,
-			onCollectionSettingsOpen
+			onCollectionSettingsOpen,
+			renameCollection,
+			deleteCollection,
+			cancelAction,
+			renamePrimaryAction,
+			deletePrimaryAction,
+			showRenameDialog,
+			renameValue,
+			submitRename,
+			showDeleteDialog,
+			submitDelete
 		};
 	}
 };
@@ -313,12 +432,19 @@ module.exports = exports = {
 	}
 }
 
+.readinglists-nav-bar-settings {
+	display: flex;
+	align-items: center;
+	gap: @spacing-50;
+}
+
 .readinglists-collection-settings-popover.cdx-popover {
 	padding: 0 0 @spacing-75 0;
 	width: @size-1200;
 }
 
-.readinglists-nav-bar-settings-button.cdx-button {
+.readinglists-nav-bar-settings-button.cdx-button,
+.readinglists-nav-bar-create-button.cdx-button {
 	@media ( any-pointer: coarse ) {
 		min-width: @min-size-interactive-touch;
 		min-height: @min-size-interactive-touch;
@@ -330,6 +456,10 @@ module.exports = exports = {
 	justify-content: flex-start;
 	padding: @spacing-50 @spacing-75;
 	font-weight: @font-weight-normal;
+}
+
+.readinglists-rename-input {
+	margin: @spacing-100 0;
 }
 
 </style>

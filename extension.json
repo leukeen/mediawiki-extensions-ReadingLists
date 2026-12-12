@@ -212,6 +212,7 @@
 		"ext.readingLists.special": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexComponents": [
+				"CdxTextInput",
 				"CdxButton",
 				"CdxCard",
 				"CdxDialog",
@@ -230,6 +231,8 @@
 				"vue-router"
 			],
 			"messages": [
+				"cancel",
+				"delete",
 				"readinglists-browser-error-intro",
 				"readinglists-special-error-list-not-found",
 				"readinglists-empty-cta",
@@ -262,7 +265,8 @@
 				"readinglists-customlists-collection-settings",
 				"readinglists-customlists-rename-collection",
 				"readinglists-customlists-delete-collection",
-				"cdx-popover-close-button-label"
+				"cdx-popover-close-button-label",
+				"upload-dialog-button-save"
 			],
 			"packageFiles": [
 				"resources/ext.readingLists.special/index.js",
