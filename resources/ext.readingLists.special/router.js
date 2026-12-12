@@ -41,8 +41,13 @@ const routes = [
 	}
 ];
 
+// mw.util.getUrl() appends "?variant=…" on wikis with language variants. A query
+// string must not end up in the history base, otherwise the router prefixes every
+// route with it (e.g. "?variant=zh/Special:ReadingLists/…").
+const basePath = new URL( mw.util.getUrl( collectionsBaseUrl ), location.href ).pathname;
+
 const router = createRouter( {
-	history: createWebHistory( mw.util.getUrl( collectionsBaseUrl ) ),
+	history: createWebHistory( basePath ),
 	routes,
 	// Land at the top of the newly rendered view, like a real navigation.
 	scrollBehavior: () => ( { top: 0 } )
