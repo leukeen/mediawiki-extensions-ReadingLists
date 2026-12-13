@@ -110,7 +110,6 @@
 				:anchor="settingsButton"
 				placement="bottom-end"
 				:hide-arrow="true"
-				:render-in-place="true"
 				@update:open="onCollectionSettingsOpen">
 				<div
 					id="readinglists-collection-settings-actions"
