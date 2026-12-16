@@ -33,7 +33,8 @@
 		<ul class="readinglists-nav-bar-links">
 			<li>
 				<router-link
-					class="readinglists-special-nav-link"
+					class="readinglists-special-nav-link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet"
+					active-class="cdx-button--is-active"
 					:to="allItemsTo">
 					{{ allItemsText }}
 				</router-link>
@@ -70,7 +71,8 @@
 				</cdx-menu-button>
 				<router-link
 					v-else
-					class="readinglists-special-nav-link"
+					class="readinglists-special-nav-link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet"
+					active-class="cdx-button--is-active"
 					:to="collectionsUrl">
 					{{ collectionsText }}
 				</router-link>
@@ -395,6 +397,9 @@ module.exports = exports = {
 
 	&-links {
 		margin: 0;
+		// Cancels the inline padding of the first button-like link so its
+		// label still lines up with the content below the navigation bar.
+		margin-inline-start: -( @spacing-75 );
 		display: flex;
 		gap: @spacing-50;
 		align-items: center;
@@ -408,15 +413,26 @@ module.exports = exports = {
 	}
 
 	a.readinglists-special-nav-link {
-		// needed to explicitly specify no visited styles - I welcome a better way to do this
-		&:visited,
-		&:visited:hover {
-			color: @color-progressive;
+		// The Codex fake-button classes already supply the button box model,
+		// hover and active states; only the tab-like typography differs.
+		font-weight: @font-weight-normal;
+		text-decoration: none;
+
+		@media ( any-pointer: coarse ) {
+			min-height: @min-size-interactive-touch;
 		}
 
-		&.router-link-active {
+		// Keep visited links from picking up the browser default colour.
+		&:visited,
+		&:visited:hover {
+			color: @color-neutral;
+		}
+
+		// Codex's "is-active" state only paints the background; the current
+		// view still needs its own text weight and colour to read as current.
+		&.cdx-button--is-active {
 			color: @color-base;
-			font-weight: bold;
+			font-weight: @font-weight-bold;
 
 			&:visited,
 			&:visited:hover {
