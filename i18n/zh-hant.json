@@ -95,6 +95,8 @@
 	"tooltip-ca-bookmark-add": "將此頁面加入您已儲存的項目",
 	"tooltip-ca-bookmark-remove": "將此頁面從您已儲存的項目中移除",
 	"readinglists-bookmark": "書籤",
+	"readinglists-cancel-add-collection": "取消",
+	"readinglists-add-collection": "建立",
 	"readinglists-add-bookmark": "儲存",
 	"readinglists-remove-bookmark": "取消儲存",
 	"readinglists-unsave-from-custom-list-title": "從所有閱讀清單中移除？",
@@ -126,6 +128,12 @@
 	"readinglists-customlists-no-collections": "您目前沒有任何集錦",
 	"readinglists-customlists-create-collection": "建立新集錦",
 	"readinglists-customlists-create-collection-short": "建立集錦",
+	"readinglists-customlists-create-collection-dialog-name": "集錦名稱",
+	"readinglists-customlists-create-collection-dialog-placeholder": "輸入名稱",
 	"readinglists-customlists-add-entry-success": "$1 已新增至 [[$2|$3]]。",
-	"readinglists-customlists-collection-picker-create-prompt": "將儲存的項目整理至集錦中"
+	"readinglists-customlists-collection-picker-create-prompt": "將儲存的項目整理至集錦中",
+	"readinglists-customlists-collection-picker-add-button-label": "將$1加入$2",
+	"readinglists-customlists-collection-settings": "集錦設定",
+	"readinglists-customlists-rename-collection": "重新命名集錦",
+	"readinglists-customlists-delete-collection": "刪除集錦"
 }
